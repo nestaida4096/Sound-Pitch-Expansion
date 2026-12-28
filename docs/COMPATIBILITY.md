@@ -23,7 +23,8 @@ The eight original build anchors passed GitHub Actions run [#57](https://github.
 | Fabric | 1.16.5 | 8 | CI passed |
 | Forge | 1.16.5 | 8 | CI passed |
 | Fabric | 1.21.1 | 21 | CI passed |
-| Forge | 1.20.1 | 17 | CI passed |\n| Forge | 1.21.1 | 21 | CI pending |
+| Forge | 1.20.1 | 17 | CI passed |
+| Forge | 1.21.1 | 21 | CI pending |
 | NeoForge | 1.21.1 | 21 | CI passed |
 | Fabric | 26.4.1 | 25 | CI passed |
 | Forge | 26.4.1 | 25 | CI passed |
