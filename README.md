@@ -13,12 +13,12 @@ The project targets Minecraft **1.16.5 through the latest stable release**. Load
 | `fabric-modern` | Fabric | 1.21.1 | 21 | Passed |
 | `fabric-26` | Fabric | 26.4.1 | 25 | Passed |
 | `forge-1.20.1` | Forge | 1.20.1 | 17 | Passed |
-| `forge-1.21.1` | Forge | 1.21.1 | 21 | CI pending |
+| `forge-1.21.1` | Forge | 1.21.1 | 21 | Passed |
 | `neoforge-1.21.1` | NeoForge | 1.21.1 | 21 | Passed |
 | `forge-26.4.1` | Forge | 26.4.1 | 25 | Passed |
 | `neoforge-26.4.1` | NeoForge | 26.4.1 | 25 | Passed |
 
-All eight targets passed GitHub Actions run [#57](https://github.com/nestaida4096/Sound-Pitch-Expansion/actions/runs/52201465375). These are build/package checks, not in-game runtime validation. See [Compatibility](docs/COMPATIBILITY.md) for loader availability, Java generations, tested anchors, and unverified gaps.
+All nine targets passed GitHub Actions run [#80](https://github.com/nestaida4096/Sound-Pitch-Expansion/actions/runs/52205888786). These are build/package checks, not in-game runtime validation. See [Compatibility](docs/COMPATIBILITY.md) for loader availability, Java generations, tested anchors, and unverified gaps.
 
 ## Configuration
 
