@@ -7,10 +7,14 @@ version = project.mod_version
 group = project.maven_group
 base.archivesName = 'sound-pitch-expansion-forge-26.4.1'
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+    // Advertise Java 25 to Gradle dependency resolution because Forge 26.4.1
+    // itself requires it. The compiler still emits Java 21-compatible mod bytecode.
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
 
-// Forge's bundled Mixin runtime does not recognize JAVA_25. Keep the mod bytecode
-// at Java 21 while running on the Java 25 Minecraft runtime.
 tasks.withType(JavaCompile).configureEach {
     options.release = 21
 }
