@@ -10,7 +10,7 @@ The project target is Minecraft **1.16.5 through the latest stable release**. Lo
 |---|---|---:|---:|---|
 | `fabric-legacy` | Fabric | 1.16.5 | 8 | Initial source added |
 | `fabric-modern` | Fabric | 1.21.1 | 21 | Initial source added |
-| `fabric-26` | Fabric | 26.1.2 | 25 | Initial source added |
+| `fabric-26` | Fabric | 26.4.1 (latest stable) | 25 | Initial source added |
 | Forge / NeoForge | — | version-dependent | version-dependent | Not implemented yet |
 
 ## Configuration
@@ -28,7 +28,7 @@ enabled=true
 
 ## Implementation
 
-Fabric 1.16.5 and 1.21.1 inject at the return of `SoundSystem.getAdjustedPitch(SoundInstance)`. The 26.1.2 target injects at the return of `SoundEngine.calculatePitch(SoundInstance)`. Only the pitch result is changed.
+Fabric 1.16.5 and 1.21.1 inject at the return of `SoundSystem.getAdjustedPitch(SoundInstance)`. The 26.4.1 target injects at the return of `SoundEngine.calculatePitch(SoundInstance)`. Only the pitch result is changed.
 
 Each target is an independent Gradle build because the Java and Loom requirements differ across these Minecraft generations.
 
