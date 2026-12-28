@@ -16,7 +16,9 @@ java {
 }
 
 tasks.withType(JavaCompile).configureEach {
-    options.release = 21
+    // Keep Gradle's variant metadata at Java 25 (Forge's requirement), while
+    // asking javac to emit Java 21-compatible class files for Mixin runtime support.
+    options.compilerArgs.addAll(['--release', '21'])
 }
 
 minecraft {
