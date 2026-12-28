@@ -1,0 +1,41 @@
+# Sound Pitch Expansion
+
+Client-side Minecraft mod that replaces the vanilla sound pitch clamp with the pitch requested by the sound instance.
+
+## Compatibility target
+
+The project target is Minecraft **1.16.5 through the latest stable release**. Loader support is scoped to versions where the loader exists.
+
+| Build target | Loader | Minecraft | Java | State |
+|---|---|---:|---:|---|
+| `fabric-legacy` | Fabric | 1.16.5 | 8 | Initial source added |
+| `fabric-modern` | Fabric | 1.21.1 | 21 | Initial source added |
+| `fabric-26` | Fabric | 26.1.2 | 25 | Initial source added |
+| Forge / NeoForge | — | version-dependent | version-dependent | Not implemented yet |
+
+## Configuration
+
+First launch creates `config/sound-pitch-expansion.properties`:
+
+```properties
+enabled=true
+```
+
+- `true`: bypass the vanilla 0.5–2.0 pitch clamp.
+- `false`: preserve vanilla pitch calculation.
+- The file is read once during mod initialization. Restart after editing.
+- Non-finite and non-positive pitch values are rejected; the vanilla result is retained.
+
+## Implementation
+
+Fabric 1.16.5 and 1.21.1 inject at the return of `SoundSystem.getAdjustedPitch(SoundInstance)`. The 26.1.2 target injects at the return of `SoundEngine.calculatePitch(SoundInstance)`. Only the pitch result is changed.
+
+Each target is an independent Gradle build because the Java and Loom requirements differ across these Minecraft generations.
+
+## Build
+
+Run `gradle build` from the target directory with the matching Java toolchain. CI builds all three targets.
+
+## Remaining compatibility work
+
+This first implementation adds representative Fabric targets. It does **not** yet claim coverage of every intervening Minecraft release or Forge/NeoForge. Those require version-specific source/mapping validation and loader-specific bootstraps.
