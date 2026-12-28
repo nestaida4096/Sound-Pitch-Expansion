@@ -1,0 +1,1 @@
+{"required":true,"minVersion":"0.8","package":"dev.oyama.soundpitchexpansion.mixin","compatibilityLevel":"JAVA_21","refmap":"sound-pitch-expansion.refmap.json","client":["SoundEngineMixin"],"injectors":{"defaultRequire":1}}

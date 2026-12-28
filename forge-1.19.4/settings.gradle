@@ -1,0 +1,2 @@
+pluginManagement { repositories { gradlePluginPortal(); maven { url = 'https://maven.minecraftforge.net/' } } }
+rootProject.name = 'sound-pitch-expansion-forge-1.19.4'
