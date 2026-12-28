@@ -1,0 +1,21 @@
+plugins {
+    id 'net.neoforged.moddev.legacyforge' version '2.0.152'
+}
+version = '0.1.0'
+group = 'dev.oyama'
+base { archivesName = 'sound-pitch-expansion-forge-1.21.1' }
+legacyForge {
+    version = '1.21.1-52.1.22'
+    runs {
+        client { client() }
+    }
+    mods {
+        sound_pitch_expansion { sourceSet sourceSets.main }
+    }
+}
+sourceSets.main.java.srcDir('../common/src/main/java')
+sourceSets.main.java.exclude('**/PitchExpansionFabric.java')
+tasks.named('jar', Jar).configure {
+    manifest { attributes(['MixinConfigs': 'sound-pitch-expansion.mixins.json']) }
+}
+java { toolchain.languageVersion = JavaLanguageVersion.of(21); withSourcesJar() }
