@@ -82,7 +82,7 @@ jobs:
           java-version: "25"
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "9.7.0"
+          gradle-version: "9.9.0"
       - name: Build Fabric 26.4.1
         working-directory: fabric-26
         run: gradle build --no-daemon
