@@ -1,7 +1,17 @@
 {
-  "schemaVersion":1,"id":"sound_pitch_expansion","version":"${version}",
-  "name":"Sound Pitch Expansion","description":"Expands the vanilla sound pitch range.","environment":"*",
-  "entrypoints":{"main":["dev.oyama.soundpitchexpansion.PitchExpansionFabric"]},
-  "mixins":["sound-pitch-expansion.mixins.json"],
-  "depends":{"fabricloader":">=0.12.0","minecraft":"1.16.5","fabric":"*"}
+  "schemaVersion": 1,
+  "id": "sound_pitch_expansion",
+  "version": "${version}",
+  "name": "Sound Pitch Expansion",
+  "description": "Expands the vanilla sound pitch range.",
+  "environment": "client",
+  "entrypoints": {
+    "main": ["dev.oyama.soundpitchexpansion.PitchExpansionFabric"]
+  },
+  "mixins": ["sound-pitch-expansion.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.14.0",
+    "minecraft": "1.16.5",
+    "fabric": "*"
+  }
 }
