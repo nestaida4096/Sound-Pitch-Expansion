@@ -3,12 +3,15 @@ buildscript {
         maven { url = 'https://maven.minecraftforge.net' }
         mavenCentral()
         gradlePluginPortal()
+        maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
     }
     dependencies {
         classpath 'net.minecraftforge.gradle:ForgeGradle:5.1.+'
+        classpath 'org.spongepowered:mixingradle:0.7-SNAPSHOT'
     }
 }
 apply plugin: 'net.minecraftforge.gradle'
+apply plugin: 'org.spongepowered.mixin'
 
 version = project.mod_version
 group = project.maven_group
@@ -33,6 +36,12 @@ minecraft {
 
 repositories {
     mavenCentral()
+    maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+}
+
+mixin {
+    add sourceSets.main, 'sound-pitch-expansion.refmap.json'
+    config 'sound-pitch-expansion.mixins.json'
 }
 
 dependencies {
