@@ -9,6 +9,12 @@ base.archivesName = 'sound-pitch-expansion-forge-26.4.1'
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
+// Forge's bundled Mixin runtime does not recognize JAVA_25. Keep the mod bytecode
+// at Java 21 while running on the Java 25 Minecraft runtime.
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+}
+
 minecraft {
     mappings channel: 'official', version: '26.4.1'
     runs {
