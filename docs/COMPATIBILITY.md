@@ -16,7 +16,7 @@ The Java ranges follow the loader / Minecraft toolchain guidance; always use the
 
 ## This repository's build anchors
 
-The eight original build anchors passed GitHub Actions run [#57](https://github.com/nestaida4096/Sound-Pitch-Expansion/actions/runs/52201465375). Forge 1.21.1 has been added as a ninth build target; its CI result is pending.
+All nine build anchors passed GitHub Actions run [#80](https://github.com/nestaida4096/Sound-Pitch-Expansion/actions/runs/52205888786), including the Forge 1.21.1 target.
 
 | Loader | Minecraft | Java | Build status |
 |---|---:|---:|---|
@@ -24,7 +24,7 @@ The eight original build anchors passed GitHub Actions run [#57](https://github.
 | Forge | 1.16.5 | 8 | CI passed |
 | Fabric | 1.21.1 | 21 | CI passed |
 | Forge | 1.20.1 | 17 | CI passed |
-| Forge | 1.21.1 | 21 | CI pending |
+| Forge | 1.21.1 | 21 | CI passed |
 | NeoForge | 1.21.1 | 21 | CI passed |
 | Fabric | 26.4.1 | 25 | CI passed |
 | Forge | 26.4.1 | 25 | CI passed |
