@@ -30,6 +30,26 @@ jobs:
       - name: Build Fabric 1.16.5
         working-directory: fabric-legacy
         run: gradle build --no-daemon
+      - name: Create artifact metadata
+        if: success()
+        run: |
+          {
+            echo "repository=${{ github.repository }}"
+            echo "commit=${{ github.sha }}"
+            echo "branch=${{ github.ref_name }}"
+            echo "target=${{ github.job }}"
+            echo "workflow_run=${{ github.run_id }}"
+          } > artifact-info.txt
+      - name: Upload mod JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: sound-pitch-expansion-${{ github.job }}-${{ github.sha }}
+          path: |
+            **/build/libs/*.jar
+            artifact-info.txt
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 6
 
   fabric-modern:
     runs-on: ubuntu-latest
@@ -45,6 +65,26 @@ jobs:
       - name: Build Fabric 1.21.1
         working-directory: fabric-modern
         run: gradle build --no-daemon
+      - name: Create artifact metadata
+        if: success()
+        run: |
+          {
+            echo "repository=${{ github.repository }}"
+            echo "commit=${{ github.sha }}"
+            echo "branch=${{ github.ref_name }}"
+            echo "target=${{ github.job }}"
+            echo "workflow_run=${{ github.run_id }}"
+          } > artifact-info.txt
+      - name: Upload mod JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: sound-pitch-expansion-${{ github.job }}-${{ github.sha }}
+          path: |
+            **/build/libs/*.jar
+            artifact-info.txt
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 6
 
   forge-1-16-5:
     runs-on: ubuntu-latest
@@ -60,6 +100,26 @@ jobs:
       - name: Build Forge 1.16.5
         working-directory: forge-1.16.5
         run: gradle build --no-daemon
+      - name: Create artifact metadata
+        if: success()
+        run: |
+          {
+            echo "repository=${{ github.repository }}"
+            echo "commit=${{ github.sha }}"
+            echo "branch=${{ github.ref_name }}"
+            echo "target=${{ github.job }}"
+            echo "workflow_run=${{ github.run_id }}"
+          } > artifact-info.txt
+      - name: Upload mod JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: sound-pitch-expansion-${{ github.job }}-${{ github.sha }}
+          path: |
+            **/build/libs/*.jar
+            artifact-info.txt
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 6
 
   forge-1-20-1:
     runs-on: ubuntu-latest
@@ -75,6 +135,26 @@ jobs:
       - name: Build Forge 1.20.1
         working-directory: forge-1.20.1
         run: gradle build --no-daemon
+      - name: Create artifact metadata
+        if: success()
+        run: |
+          {
+            echo "repository=${{ github.repository }}"
+            echo "commit=${{ github.sha }}"
+            echo "branch=${{ github.ref_name }}"
+            echo "target=${{ github.job }}"
+            echo "workflow_run=${{ github.run_id }}"
+          } > artifact-info.txt
+      - name: Upload mod JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: sound-pitch-expansion-${{ github.job }}-${{ github.sha }}
+          path: |
+            **/build/libs/*.jar
+            artifact-info.txt
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 6
 
   forge-1-21-1:
     runs-on: ubuntu-latest
@@ -90,6 +170,26 @@ jobs:
       - name: Build Forge 1.21.1
         working-directory: forge-1.21.1
         run: gradle build --no-daemon
+      - name: Create artifact metadata
+        if: success()
+        run: |
+          {
+            echo "repository=${{ github.repository }}"
+            echo "commit=${{ github.sha }}"
+            echo "branch=${{ github.ref_name }}"
+            echo "target=${{ github.job }}"
+            echo "workflow_run=${{ github.run_id }}"
+          } > artifact-info.txt
+      - name: Upload mod JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: sound-pitch-expansion-${{ github.job }}-${{ github.sha }}
+          path: |
+            **/build/libs/*.jar
+            artifact-info.txt
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 6
 
   neoforge-1-21-1:
     runs-on: ubuntu-latest
@@ -105,6 +205,26 @@ jobs:
       - name: Build NeoForge 1.21.1
         working-directory: neoforge-1.21.1
         run: gradle build --no-daemon
+      - name: Create artifact metadata
+        if: success()
+        run: |
+          {
+            echo "repository=${{ github.repository }}"
+            echo "commit=${{ github.sha }}"
+            echo "branch=${{ github.ref_name }}"
+            echo "target=${{ github.job }}"
+            echo "workflow_run=${{ github.run_id }}"
+          } > artifact-info.txt
+      - name: Upload mod JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: sound-pitch-expansion-${{ github.job }}-${{ github.sha }}
+          path: |
+            **/build/libs/*.jar
+            artifact-info.txt
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 6
 
   fabric-latest:
     runs-on: ubuntu-latest
@@ -120,6 +240,26 @@ jobs:
       - name: Build Fabric 26.4.1
         working-directory: fabric-26
         run: gradle build --no-daemon
+      - name: Create artifact metadata
+        if: success()
+        run: |
+          {
+            echo "repository=${{ github.repository }}"
+            echo "commit=${{ github.sha }}"
+            echo "branch=${{ github.ref_name }}"
+            echo "target=${{ github.job }}"
+            echo "workflow_run=${{ github.run_id }}"
+          } > artifact-info.txt
+      - name: Upload mod JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: sound-pitch-expansion-${{ github.job }}-${{ github.sha }}
+          path: |
+            **/build/libs/*.jar
+            artifact-info.txt
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 6
 
   forge-26-4-1:
     runs-on: ubuntu-latest
@@ -135,6 +275,26 @@ jobs:
       - name: Build Forge 26.4.1
         working-directory: forge-26.4.1
         run: gradle build --no-daemon
+      - name: Create artifact metadata
+        if: success()
+        run: |
+          {
+            echo "repository=${{ github.repository }}"
+            echo "commit=${{ github.sha }}"
+            echo "branch=${{ github.ref_name }}"
+            echo "target=${{ github.job }}"
+            echo "workflow_run=${{ github.run_id }}"
+          } > artifact-info.txt
+      - name: Upload mod JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: sound-pitch-expansion-${{ github.job }}-${{ github.sha }}
+          path: |
+            **/build/libs/*.jar
+            artifact-info.txt
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 6
 
   neoforge-26-4-1:
     runs-on: ubuntu-latest
@@ -150,4 +310,24 @@ jobs:
       - name: Build NeoForge 26.4.1
         working-directory: neoforge-26.4.1
         run: gradle build --no-daemon
+      - name: Create artifact metadata
+        if: success()
+        run: |
+          {
+            echo "repository=${{ github.repository }}"
+            echo "commit=${{ github.sha }}"
+            echo "branch=${{ github.ref_name }}"
+            echo "target=${{ github.job }}"
+            echo "workflow_run=${{ github.run_id }}"
+          } > artifact-info.txt
+      - name: Upload mod JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: sound-pitch-expansion-${{ github.job }}-${{ github.sha }}
+          path: |
+            **/build/libs/*.jar
+            artifact-info.txt
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 6
 
