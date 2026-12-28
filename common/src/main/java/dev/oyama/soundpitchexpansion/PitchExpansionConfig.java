@@ -21,11 +21,11 @@ public final class PitchExpansionConfig {
             Files.createDirectories(configDirectory);
             if (Files.notExists(file)) {
                 properties.setProperty("enabled", "true");
-                try (var writer = Files.newBufferedWriter(file, StandardCharsets.UTF_8)) {
+                try (java.io.BufferedWriter writer = Files.newBufferedWriter(file, StandardCharsets.UTF_8)) {
                     properties.store(writer, "Sound Pitch Expansion - read once at startup");
                 }
             } else {
-                try (var reader = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
+                try (java.io.BufferedReader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
                     properties.load(reader);
                 }
             }
