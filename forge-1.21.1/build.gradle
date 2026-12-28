@@ -1,21 +1,45 @@
 plugins {
-    id 'net.neoforged.moddev.legacyforge' version '2.0.152'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
 }
+
 version = '0.1.0'
 group = 'dev.oyama'
-base { archivesName = 'sound-pitch-expansion-forge-1.21.1' }
-legacyForge {
-    version = '1.21.1-52.1.22'
+base.archivesName = 'sound-pitch-expansion-forge-1.21.1'
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+minecraft {
+    mappings channel: 'official', version: '1.21.1'
+
     runs {
-        client { client() }
-    }
-    mods {
-        sound_pitch_expansion { sourceSet sourceSets.main }
+        configureEach {
+            workingDirectory project.file('run')
+        }
+
+        client {
+            mods {
+                sound_pitch_expansion {
+                    source sourceSets.main
+                }
+            }
+        }
     }
 }
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.21.1-52.1.22'
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+}
+
 sourceSets.main.java.srcDir('../common/src/main/java')
 sourceSets.main.java.exclude('**/PitchExpansionFabric.java')
+
 tasks.named('jar', Jar).configure {
-    manifest { attributes(['MixinConfigs': 'sound-pitch-expansion.mixins.json']) }
+    manifest {
+        attributes(['MixinConfigs': 'sound-pitch-expansion.mixins.json'])
+    }
 }
-java { toolchain.languageVersion = JavaLanguageVersion.of(21); withSourcesJar() }
+
+java {
+    withSourcesJar()
+}
