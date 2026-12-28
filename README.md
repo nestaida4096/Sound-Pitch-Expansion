@@ -12,7 +12,7 @@ The project targets Minecraft **1.16.5 through the latest stable release**. Load
 | `forge-1.16.5` | Forge | 1.16.5 | 8 | Passed |
 | `fabric-modern` | Fabric | 1.21.1 | 21 | Passed |
 | `fabric-26` | Fabric | 26.4.1 | 25 | Passed |
-| `forge-1.20.1` | Forge | 1.20.1 | 17 | Passed |
+| `forge-1.20.1` | Forge | 1.20.1 | 17 | Passed |\n| Forge | 1.21.1 | 21 | CI pending |
 | `neoforge-1.21.1` | NeoForge | 1.21.1 | 21 | Passed |
 | `forge-26.4.1` | Forge | 26.4.1 | 25 | Passed |
 | `neoforge-26.4.1` | NeoForge | 26.4.1 | 25 | Passed |
