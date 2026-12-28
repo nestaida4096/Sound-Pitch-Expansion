@@ -1,25 +1,28 @@
 plugins {
     id 'java'
-    id 'net.minecraftforge.gradle' version '[7.0.17,8)'
+    id 'net.minecraftforge.gradle' version '[7.0.29,8.0)'
 }
 
 version = project.mod_version
 group = project.maven_group
-base { archivesName = 'sound-pitch-expansion-forge-26.4.1' }
+base.archivesName = 'sound-pitch-expansion-forge-26.4.1'
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 minecraft {
+    mappings channel: 'official', version: '26.4.1'
     runs {
-        client {
-            workingDirectory project.file('run')
-            mods {
-                sound_pitch_expansion { source sourceSets.main }
-            }
+        configureEach {
+            workingDir.convention layout.projectDirectory.dir('run')
+        }
+        register('client') {
+            systemProperty 'forge.enabledGameTestNamespaces', 'sound_pitch_expansion'
         }
     }
 }
 
 dependencies {
-    minecraft 'net.minecraftforge:forge:26.4.1-68.0.2'
+    implementation minecraft.dependency('net.minecraftforge:forge:26.4.1-68.0.2')
     annotationProcessor 'org.spongepowered:mixin:0.8.7:processor'
 }
 
@@ -29,4 +32,3 @@ sourceSets.main.java.exclude('**/PitchExpansionFabric.java')
 tasks.named('jar', Jar).configure {
     manifest { attributes(['MixinConfigs': 'sound-pitch-expansion.mixins.json']) }
 }
-java { toolchain.languageVersion = JavaLanguageVersion.of(25); withSourcesJar() }
