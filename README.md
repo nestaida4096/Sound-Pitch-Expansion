@@ -8,7 +8,8 @@ The project target is Minecraft **1.16.5 through the latest stable release**. Lo
 
 | Build target | Loader | Minecraft | Java | State |
 |---|---|---:|---:|---|
-| `fabric-legacy` | Fabric | 1.16.5 | 8 | Initial source added |
+| `fabric-legacy` | Fabric | 1.16.5 | 8 | Build target added |
+| `forge-1.16.5` | Forge | 1.16.5 | 8 | Build target added |
 | `fabric-modern` | Fabric | 1.21.1 | 21 | Initial source added |
 | `fabric-26` | Fabric | 26.4.1 (latest stable) | 25 | Initial source added |
 | `forge-1.20.1` | Forge | 1.20.1 | 17 | Initial source added |
@@ -29,14 +30,14 @@ enabled=true
 
 ## Implementation
 
-Fabric 1.16.5 and 1.21.1 inject at the return of `SoundSystem.getAdjustedPitch(SoundInstance)`. The 26.4.1 target injects at the return of `SoundEngine.calculatePitch(SoundInstance)`. Only the pitch result is changed.
+Fabric 1.16.5 and 1.21.1 inject at the return of `SoundSystem.getAdjustedPitch(SoundInstance)`. Forge 1.16.5 injects at the return of `SoundEngine.calculatePitch(ISound)`. The 26.4.1 target injects at the return of `SoundEngine.calculatePitch(SoundInstance)`. Only the pitch result is changed.
 
 Each target is an independent Gradle build because the Java and Loom requirements differ across these Minecraft generations.
 
 ## Build
 
-Run `gradle build` from the target directory with the matching Java toolchain. CI builds all three targets.
+Run `gradle build` from the target directory with the matching Java toolchain. CI builds all configured targets independently.
 
 ## Remaining compatibility work
 
-This first implementation adds representative Fabric targets. It does **not** yet claim coverage of every intervening Minecraft release or Forge/NeoForge. Those require version-specific source/mapping validation and loader-specific bootstraps.
+These are representative build targets, not proof of every intervening release. Intermediate versions still require per-version mapping and runtime validation. Forge 1.16.5 has been added as a separate Java 8 / ForgeGradle target; CI and in-game behavior validation are pending.
