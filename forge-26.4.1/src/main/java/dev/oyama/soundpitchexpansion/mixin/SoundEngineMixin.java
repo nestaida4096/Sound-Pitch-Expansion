@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(SoundEngine.class)
 abstract class SoundEngineMixin {
-    @Inject(method = "calculatePitch", at = @At("RETURN"), cancellable = true)
+    @Inject(method = "calculatePitch", at = @At("RETURN"), cancellable = true, remap = false)
     private void soundpitchexpansion$removePitchClamp(SoundInstance sound, CallbackInfoReturnable<Float> cir) {
         if (!PitchExpansionConfig.isEnabled()) return;
         float pitch = sound.getPitch();
