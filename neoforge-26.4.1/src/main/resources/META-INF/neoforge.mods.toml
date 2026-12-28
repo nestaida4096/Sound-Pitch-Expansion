@@ -1,0 +1,20 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+[[mods]]
+modId="sound_pitch_expansion"
+version="${file.jarVersion}"
+displayName="Sound Pitch Expansion"
+description="Expands the vanilla sound pitch range."
+[[dependencies.sound_pitch_expansion]]
+modId="neoforge"
+type="required"
+versionRange="[26.4.1.4-beta,)"
+ordering="NONE"
+side="CLIENT"
+[[dependencies.sound_pitch_expansion]]
+modId="minecraft"
+type="required"
+versionRange="[26.4.1,26.5)"
+ordering="NONE"
+side="CLIENT"
